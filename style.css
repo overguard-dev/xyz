@@ -1,0 +1,260 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+:root {
+    --background-color: #000;
+    --text-color: #f5f5f7;
+    --secondary-text: #a1a1a6;
+    --primary-green: #1eff8a; /* A vibrant, almost neon green */
+    --card-background: #0c0c0d; /* Very dark grey, slightly off-black */
+    --border-color: rgba(255, 255, 255, 0.08); /* Subtle border for depth */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden; /* Prevent horizontal scroll from subtle animations */
+}
+
+.main-container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* --- Hero Section Styling --- */
+.hero {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    padding: 4rem 0;
+}
+
+.hero-content {
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.main-headline {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    color: var(--text-color); /* Ensure text color is consistent */
+    text-shadow: 0 0 10px rgba(0, 255, 138, 0.1), 0 0 20px rgba(0, 255, 138, 0.05);
+    animation: textGlowPulse 5s infinite alternate ease-in-out;
+}
+
+@keyframes textGlowPulse {
+    0% {
+        text-shadow: 0 0 8px rgba(0, 255, 138, 0.1), 0 0 15px rgba(0, 255, 138, 0.05);
+    }
+    100% {
+        text-shadow: 0 0 12px rgba(0, 255, 138, 0.2), 0 0 25px rgba(0, 255, 138, 0.1);
+    }
+}
+
+.sub-headline {
+    font-size: 1.25rem;
+    color: var(--secondary-text);
+    margin-bottom: 2.5rem;
+    line-height: 1.5;
+}
+
+/* --- Extremely Realistic Gradient Button --- */
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.1rem 3rem; /* Slightly larger padding for prominence */
+    border-radius: 12px; /* Rounded rectangle */
+    font-size: 1.15rem; /* Slightly larger font */
+    font-weight: 700; /* Bolder */
+    text-decoration: none;
+    color: #000; /* Dark text for optimal contrast on green */
+    cursor: pointer;
+    position: relative;
+    overflow: hidden; /* Crucial for the shine effect */
+    z-index: 1; /* For stacking context with shine */
+
+    /* Realistic Gradient & Depth */
+    background: linear-gradient(to bottom, #1eff8a 0%, #00d36c 100%); /* Top-to-bottom green */
+    border: 1px solid rgba(0, 255, 138, 0.4); /* Subtle, glowing border */
+    box-shadow: 
+        inset 0 1px 0px rgba(255, 255, 255, 0.2), /* Inner top highlight for a polished edge */
+        inset 0 -1px 0px rgba(0, 0, 0, 0.1), /* Inner bottom shadow for depth */
+        0 8px 25px rgba(0, 0, 0, 0.5), /* Outer shadow for lift off the background */
+        0 0 30px rgba(0, 255, 138, 0.1); /* Subtle green glow around the button */
+    
+    /* Smooth transitions for all properties for Apple-like fluidity */
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.cta-button:hover {
+    transform: translateY(-3px) scale(1.01); /* Lift and subtle scale on hover */
+    box-shadow: 
+        inset 0 1px 0px rgba(255, 255, 255, 0.3), /* Brighter inner highlight */
+        inset 0 -1px 0px rgba(0, 0, 0, 0.05), /* Less harsh inner shadow */
+        0 12px 35px rgba(0, 0, 0, 0.7), /* More pronounced outer shadow for bigger lift */
+        0 0 40px rgba(0, 255, 138, 0.3); /* Stronger green glow */
+    filter: brightness(1.05); /* Slight brightness increase */
+}
+
+/* Button Shine Effect (Amazing Animation) */
+.cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%; /* Start off-screen to the left */
+    width: 60%; /* Width of the shine */
+    height: 100%;
+    /* Gradient for the shine effect */
+    background: linear-gradient(to right, 
+                rgba(255, 255, 255, 0) 0%, 
+                rgba(255, 255, 255, 0.4) 50%, 
+                rgba(255, 255, 255, 0) 100%);
+    transform: skewX(-25deg); /* Angle the shine */
+    transition: left 0.9s cubic-bezier(0.25, 0.8, 0.25, 1); /* Slower, smoother shine animation */
+    z-index: 2; /* Ensures shine is above button content */
+}
+
+.cta-button:hover::before {
+    left: 100%; /* Move shine across the button */
+}
+
+/* --- General Content Styling --- */
+.content-section {
+    padding: 6rem 0; /* More vertical space */
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 4rem;
+    color: var(--text-color);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.feature-card {
+    background-color: var(--card-background);
+    padding: 2.5rem;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); /* Subtle card shadow */
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), 
+                box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.feature-card:hover {
+    transform: translateY(-8px); /* Lift card on hover */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4); /* More pronounced shadow */
+}
+
+.icon-container {
+    margin-bottom: 1.5rem;
+}
+
+.icon-container svg {
+    width: 48px;
+    height: 48px;
+    color: var(--primary-green); /* Green icons */
+}
+
+.feature-card h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--text-color);
+}
+
+.feature-card p {
+    color: var(--secondary-text);
+    line-height: 1.6;
+}
+
+/* --- Footer Styling --- */
+.site-footer {
+    text-align: center;
+    padding: 3rem 0;
+    color: var(--secondary-text);
+    border-top: 1px solid var(--border-color);
+    margin-top: 6rem; /* More space before footer */
+}
+
+/* --- Animation Classes (for JavaScript) --- */
+/* Initial state for elements that will animate */
+.animate-in-onload,
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* State when animation is triggered */
+.animate-in-onload.is-visible,
+.animate-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Staggered transition for feature cards specific delay */
+.features-grid .feature-card {
+    transition-delay: var(--stagger-delay, 0s); /* Custom property for staggered delay */
+}
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .main-headline {
+        font-size: 2.5rem;
+    }
+
+    .sub-headline {
+        font-size: 1.1rem;
+    }
+
+    .cta-button {
+        padding: 1rem 2rem;
+        font-size: 1rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .feature-card {
+        padding: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-headline {
+        font-size: 2rem;
+    }
+
+    .sub-headline {
+        font-size: 1rem;
+    }
+}
